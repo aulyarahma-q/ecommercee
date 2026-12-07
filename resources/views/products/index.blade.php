@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Produk</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<div class="container mt-5">
+@extends('layouts.app')
+
+@section('content')
     <h1>Daftar Produk</h1>
 
     @if (session('success'))
@@ -36,13 +29,10 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $product->name }}</td>
                     <td>{{ $product->description }}</td>
-                    {{-- Harga dengan format Rupiah --}}
                     <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
-                    {{-- Nama kategori dari relasi Eloquent --}}
                     <td>{{ $product->category->name ?? '-' }}</td>
                     <td>
-                        <a href="{{ route('products.edit', $product->id) }}"
-                           class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
                         <form action="{{ route('products.destroy', $product->id) }}" method="POST"
                               style="display: inline-block;"
@@ -60,8 +50,4 @@
             @endforelse
         </tbody>
     </table>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection

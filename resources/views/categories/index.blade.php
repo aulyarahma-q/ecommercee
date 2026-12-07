@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Kategori</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<div class="container mt-5">
+@extends('layouts.app')
+
+@section('content')
     <h1>Daftar Kategori</h1>
 
     {{-- Menampilkan pesan sukses dari Controller (Session Flash) --}}
@@ -29,14 +22,15 @@
             </tr>
         </thead>
         <tbody>
+            {{-- Loop Data Kategori --}}
             @forelse ($categories as $category)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $category->name }}</td>
                     <td>
-                        <a href="{{ route('categories.edit', $category->id) }}"
-                           class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
+                        {{-- Konfirmasi sebelum menghapus data --}}
                         <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
                               style="display: inline-block;"
                               onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
@@ -53,8 +47,4 @@
             @endforelse
         </tbody>
     </table>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection
